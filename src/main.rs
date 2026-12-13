@@ -1,19 +1,34 @@
+use minigrep::search;
 use std::{
     env,
+    error::Error,
     fs::{self, exists},
+    process,
 };
 
 fn main() {
     let args: Vec<String> = env::args().collect();
     // grep = _command_ + _path_;
-    let config = Config::build(&args);
+    let config = Config::build(&args).unwrap_or_else(|err| {
+        println!("Problem parsing arguments: {err}");
+        process::exit(1);
+    });
 
     println!("{}, in {}", config.query, config.file_path);
 
-    let contents =
-        fs::read_to_string(config.file_path).expect("This file is not exists or not valid");
+    if let Err(e) = run(config) {
+        println!("Application error: {e}");
+        process::exit(1);
+    }
+}
 
-    println!("With text:\n {contents}");
+fn run(config: Config) -> Result<(), Box<dyn Error>> {
+    let contents = fs::read_to_string(config.file_path)?;
+
+    for line in search(&config.query, &contents) {
+        println!("{line}");
+    }
+    Ok(())
 }
 
 struct Config {
@@ -32,6 +47,6 @@ impl Config {
         let query = args[1].clone();
         let file_path = args[2].clone();
 
-        Ok(Config {query, file_path})
+        Ok(Config { query, file_path })
     }
 }
