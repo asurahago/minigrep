@@ -32,7 +32,7 @@ $   cd minigrep
 
 How it works?
 
-Use 'cargo' and '--', '--' - needed for ignore flag. And create a simple ot not simple file, when you place your text. (.txt). 
+Use 'cargo' and '--', '--' - needed for ignore flag. And create a simple OR not simple file, when you place your text. (.txt). 
 
 In shell enter 2 arguments: "Word" "path_to_file"
 
@@ -43,6 +43,7 @@ $   cargo run -- Billy List_of_Friend.txt
 If this not working, check where you placed your file, and write path.
 
 -----
+
 
 ## result
 
